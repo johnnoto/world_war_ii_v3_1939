@@ -2049,6 +2049,20 @@
       <option name="placementCapturedTerritory" value="true"/>
       <option name="placementPerTerritory" value="3"/>
     </attachment>
+    <!-- British Rules: British units may not enter French Indo-China while France holds it.
+         The two triggers below keep this in step with who owns Indo-China. -->
+    <attachment name="rulesAttachment" attachTo="British" javaClass="games.strategy.triplea.attachments.RulesAttachment" type="player">
+      <option name="movementRestrictionTerritories" value="French Indo-China Thailand"/>
+      <option name="movementRestrictionType" value="disallowed"/>
+    </attachment>
+    <attachment name="conditionAttachment_Indochina_French" attachTo="British" javaClass="games.strategy.triplea.attachments.RulesAttachment" type="player">
+      <option name="directOwnershipTerritories" value="French Indo-China Thailand" count="1"/>
+      <option name="players" value="French"/>
+    </attachment>
+    <attachment name="conditionAttachment_Indochina_Not_French" attachTo="British" javaClass="games.strategy.triplea.attachments.RulesAttachment" type="player">
+      <option name="conditions" value="conditionAttachment_Indochina_French"/>
+      <option name="invert" value="true"/>
+    </attachment>
     <!-- ============================================================ -->
     <!-- TRIGGERS                                                      -->
     <!-- Relationship changes fire at the end of the owning power's    -->
@@ -2057,6 +2071,24 @@
     <!-- ============================================================ -->
     <!-- Alliances form between powers that find themselves at war with a common enemy:
          the Pact of Steel in action, the Grand Alliance after Barbarossa and Pearl Harbor. -->
+    <!-- Rule: British units may not enter French Indo-China while France holds it (checked at the start of
+         each British combat and non-combat move; nothing is logged unless the rule changes). -->
+    <attachment name="triggerAttachment_British_Barred_From_French_Indochina" attachTo="British" javaClass="games.strategy.triplea.attachments.TriggerAttachment" type="player">
+      <option name="conditions" value="conditionAttachment_Indochina_French"/>
+      <option name="when" value="before:britishCombatMove"/>
+      <option name="when" value="before:britishNonCombatMove"/>
+      <option name="playerAttachmentName" value="RulesAttachment" count="rulesAttachment"/>
+      <option name="playerProperty" value="movementRestrictionTerritories" count="French Indo-China Thailand"/>
+      <option name="playerProperty" value="movementRestrictionType" count="disallowed"/>
+    </attachment>
+    <attachment name="triggerAttachment_British_Free_To_Enter_French_Indochina" attachTo="British" javaClass="games.strategy.triplea.attachments.TriggerAttachment" type="player">
+      <option name="conditions" value="conditionAttachment_Indochina_Not_French"/>
+      <option name="when" value="before:britishCombatMove"/>
+      <option name="when" value="before:britishNonCombatMove"/>
+      <option name="playerAttachmentName" value="RulesAttachment" count="rulesAttachment"/>
+      <option name="playerProperty" value="movementRestrictionTerritories" count="-reset-"/>
+      <option name="playerProperty" value="movementRestrictionType" count="-reset-"/>
+    </attachment>
     <attachment name="triggerAttachment_Alliance_British_French" attachTo="British" javaClass="games.strategy.triplea.attachments.TriggerAttachment" type="player">
       <option name="conditions" value="conditionAttachment_Common_Foe_British_French:conditionAttachment_Neutral_British_French:conditionAttachment_War_French_Germans"/>
       <option name="relationshipChange" value="British:French:anyNeutral:Allied"/>
@@ -18935,7 +18967,7 @@ td, th { padding: 3px; }
 </style>
 
 <h1>World War II v3 &ndash; September 1939</h1>
-<p class="small">Scenario by johnnoto &middot; Version 2026-10-29 &middot; Both players in an online game should see the same version here.</p>
+<p class="small">Scenario by johnnoto &middot; Version 2026-11-28 &middot; Both players in an online game should see the same version here.</p>
 
 <p>
 1 September 1939. The Wehrmacht crosses into Poland. Two days later Britain and France declare war.
@@ -19127,6 +19159,7 @@ to Germany instead. Italian units there stay Italian.</li>
 
 <h3>7.5 Asia and the Pacific</h3>
 <ul>
+<li><b>British troops stay out of French Indo-China.</b> While France holds Indo-China, no British unit may enter it, by land, sea landing or air. The bar lifts as soon as anyone else holds it (Japan, for example), so Britain can then attack it, and returns if France ever regains it.</li>
 <li><b>Indo-China lies open.</b> From round 2, if the Axis hold Paris when Japan's turn begins, Japan is at war with France automatically, before its Politics phase, and may move into Indo-China that turn with no wider consequences &ndash; whether or not France has yet signed the armistice. The Indo-China crisis below does not apply.</li>
 <li><b>Crisis in Indo-China.</b> If Japan declares war on France while France is still at war with Germany and still holds Paris &ndash; or at any time in round 1, even if Paris has already fallen: Britain may declare war on
 Japan; the USA enters the war a round early (end of its round-3 turn); and the USA places 1 infantry and 1 AA gun each in Hawaii and
