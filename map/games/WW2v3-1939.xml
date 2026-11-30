@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE game SYSTEM "game.dtd">
 <game>
-  <info name="World War II v3 (Historical) 1939" version="1.0"/>
+  <info name="World War II v3 1939" version="1.0"/>
   <loader javaClass="games.strategy.triplea.TripleA"/>
   <triplea minimumVersion="1.9"/>
   <map>
@@ -18955,7 +18955,7 @@
     <property name="Neutral Flyover Allowed" value="false" editable="false">
       <boolean/>
     </property>
-    <property name="mapName" value="world_war_ii_v3_historical" editable="false"/>
+    <property name="mapName" value="world_war_ii_v3_1939" editable="false"/>
     <property name="notes">
       <value><![CDATA[<style>
 body { font-family: sans-serif; font-size: 11px; }
